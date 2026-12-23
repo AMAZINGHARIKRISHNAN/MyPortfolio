@@ -95,6 +95,7 @@ const T = {
         'Thirdwave Corporation': {
           role: 'AI Application Engineer · Digital Innovation Div. 3',
           place: 'Tokyo, Japan 🇯🇵',
+          period: '2025 — present',
           points: [
             'Built the internal regulations Q&A system — a RAG-powered AI chatbot for company-wide use (Dec 2025).',
             'Developing "T-ATLAS", a file management system PoC for internal operations (Jun 2026 — present).',
@@ -104,6 +105,7 @@ const T = {
         'The Nest School': {
           role: 'Software Development Intern',
           place: 'Chennai, India',
+          period: 'jun 2023',
           points: [
             'Solved operational problems through custom web application development.',
             'Designed and shipped websites facilitating school operations and communication.',
@@ -113,6 +115,7 @@ const T = {
         'Eagle-Tech IT Solutions': {
           role: 'Computer Networking Intern',
           place: 'Chennai, India',
+          period: 'feb 2023',
           points: [
             'Assisted in setup and configuration of network hardware and software.',
             'Monitored network performance using Wireshark and Nagios.',
@@ -143,6 +146,8 @@ const T = {
       achievements: 'achievements',
       certifications: 'certifications',
       filePrefix: { achievements: 'achievement', certifications: 'certification' },
+      verify: 'verify',
+      titles: {},
     },
     carousel: {
       preview: 'preview',
@@ -180,6 +185,8 @@ const T = {
         credentials: 'go to: credentials',
         contact: 'go to: contact',
       },
+      label: 'command palette',
+      copied: 'email copied',
       cv: 'download cv',
       email: 'copy email address',
       github: 'open github',
@@ -283,6 +290,7 @@ const T = {
           company: '株式会社サードウェーブグループ',
           role: 'AIアプリケーションエンジニア · デジタルイノベーション３部',
           place: '東京、日本 🇯🇵',
+          period: '2025年 — 現在',
           points: [
             '「社内規定QAシステム」を開発 — RAGを活用した社内向けAIチャットボット（2025年12月）。',
             '「T-ATLAS」（ファイル管理システム・PoC）を開発中（2026年6月〜現在）。',
@@ -293,6 +301,7 @@ const T = {
           company: 'The Nest School（ザ・ネスト・スクール）',
           role: 'ソフトウェア開発インターン',
           place: 'チェンナイ、インド',
+          period: '2023年6月',
           points: [
             'カスタムWebアプリケーション開発による業務課題の解決。',
             '学校運営とコミュニケーションを支援するWebサイトの設計・公開。',
@@ -303,6 +312,7 @@ const T = {
           company: 'Eagle-Tech ITソリューションズ',
           role: 'ネットワークインターン',
           place: 'チェンナイ、インド',
+          period: '2023年2月',
           points: [
             'ネットワーク機器・ソフトウェアの設置と設定を支援。',
             'WiresharkとNagiosによるネットワーク性能の監視。',
@@ -333,6 +343,18 @@ const T = {
       achievements: '実績',
       certifications: '資格',
       filePrefix: { achievements: '実績', certifications: '資格' },
+      verify: '証明書を確認',
+      // Only where the Japanese title should differ; certificate names stay in English
+      titles: {
+        'mcadroit-23': '1位 — テクニカルクイズ',
+        'geekitrix-23': '3位 — Innosquad Challengers',
+        'xplore-23': '2位 — Hackwarts',
+        'flair-23': '3位 — Constellations',
+        'ecube-24': '2位 — E-Cube プロジェクト発表',
+        'ubertech-22': '3位 — Coders Elite',
+        'award-adminxpert': 'プロジェクト賞 — AdminXpert',
+        'award-attendance': 'プロジェクト賞 — 出欠・休暇管理システム',
+      },
     },
     carousel: {
       preview: 'プレビュー',
@@ -370,6 +392,8 @@ const T = {
         credentials: '移動: 資格・実績',
         contact: '移動: お問い合わせ',
       },
+      label: 'コマンドパレット',
+      copied: 'メールアドレスをコピーしました',
       cv: '履歴書をダウンロード',
       email: 'メールアドレスをコピー',
       github: 'GitHubを開く',

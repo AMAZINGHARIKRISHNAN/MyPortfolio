@@ -3,12 +3,26 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Section from './Section'
 import Carousel from './Carousel'
 import { achievements, certifications } from '../data'
-import { useT } from '../i18n'
+import { useLang, useT } from '../i18n'
+
+const lists = { achievements, certifications }
 
 export default function Credentials() {
   const t = useT()
+  const { lang } = useLang()
   const [tab, setTab] = useState('achievements')
-  const items = tab === 'achievements' ? achievements : certifications
+
+  // 'YYYY-MM' → "Jul 2026" / "2026年7月"
+  const monthFmt = new Intl.DateTimeFormat(lang === 'ja' ? 'ja-JP' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  })
+  const items = lists[tab].map((c) => ({
+    ...c,
+    title: t.credentials.titles[c.id] ?? c.title,
+    dateLabel: c.date ? monthFmt.format(new Date(`${c.date}-01T00:00:00Z`)) : null,
+  }))
 
   return (
     <Section id="credentials" cmd={t.credentials.cmds[tab]} title={t.credentials.title}>
@@ -23,13 +37,12 @@ export default function Credentials() {
                 : 'border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-600'
             }`}
           >
-            {t.credentials[tabId]}{' '}
-            <span className="opacity-60">({tabId === 'achievements' ? achievements.length : certifications.length})</span>
+            {t.credentials[tabId]} <span className="opacity-60">({lists[tabId].length})</span>
           </button>
         ))}
       </div>
 
-      <div className="h-[380px] md:h-[520px]">
+      <div className="h-[440px] md:h-[580px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}
@@ -39,7 +52,7 @@ export default function Credentials() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
           >
-            <Carousel items={items} altPrefix={t.credentials.filePrefix[tab]} />
+            <Carousel items={items} label={t.credentials[tab]} filePrefix={t.credentials.filePrefix[tab]} />
           </motion.div>
         </AnimatePresence>
       </div>

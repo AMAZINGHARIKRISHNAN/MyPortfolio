@@ -40,7 +40,7 @@ export default function Experience() {
                   </p>
                 </div>
                 <span className="font-mono text-xs text-zinc-500 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg">
-                  [{job.period}]
+                  [{tr.period}]
                 </span>
               </div>
               <ul className="mt-4 space-y-1.5">

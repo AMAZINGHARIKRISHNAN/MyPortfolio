@@ -6,10 +6,11 @@ Personal portfolio of **Harikrishnan P**, AI Application Engineer at Thirdwave C
 
 ## Tech Stack
 
-- **React 18** + **Vite 5**
+- **React 18** + **Vite 7** (needs Node 20.19+ or 22.12+)
 - **Tailwind CSS 3** — near-black / electric-lime terminal-inspired design system
 - **Framer Motion** — scroll reveals, streaming terminal, palette transitions
-- **Firebase Hosting** — static hosting with SPA rewrites
+- **Firebase Hosting** — static hosting with security headers (CSP etc. in `firebase.json`) and a 404 page.
+  If you add a new third-party script, font or API, add its domain to the CSP there or the browser will block it.
 - **Web3Forms** — serverless contact form
 
 ## Features
@@ -62,8 +63,21 @@ node -e "require('sharp')('IN.png').resize({width:1600,withoutEnlargement:true})
 
 1. Convert the image to `public/assets/images/certifications/certification-9.webp`
    (use the next free number; for achievements, `achievements/achievement-9.webp`).
-2. In `src/data.js`, add its path to `certifications` (or `achievements`).
-   The array order is the display order, so put the newest first.
+2. In `src/data.js`, add an entry to `certifications` (or `achievements`).
+   The array order is the display order, so put a new one at the top:
+
+   ```js
+   {
+     id: 'aws-ml-specialty',     // unique, lowercase
+     image: '/assets/images/certifications/certification-9.webp',
+     title: 'AWS Certified Machine Learning – Specialty',
+     issuer: 'Amazon Web Services',
+     date: '2027-01',            // 'YYYY-MM'; shown as "Jan 2027" / "2027年1月"
+     url: 'https://…',           // optional: adds a "verify" link
+   },
+   ```
+3. Optional: a Japanese title in `src/i18n.jsx` → `ja.credentials.titles['<id>']`
+   (useful for achievements like "1st place"; certificate names can stay in English).
 
 ### Add a project
 
@@ -88,10 +102,11 @@ node -e "require('sharp')('IN.png').resize({width:1600,withoutEnlargement:true})
 
 ### Add a job or a new point at work
 
-1. In `src/data.js`, add `{ company, period, current }` to `experience` (newest first).
-   Move `current: true` off the old job.
-2. In `src/i18n.jsx`, add `role`, `place` and `points` under `en.experience.items['<company>']`
+1. In `src/data.js`, add `{ company, current: true }` to the top of `experience`.
+   Remove `current: true` from the old job.
+2. In `src/i18n.jsx`, add `role`, `place`, `period` and `points` under `en.experience.items['<company>']`
    and `ja.experience.items['<company>']` (`ja` can also set `company` for the Japanese name).
+   Write `period` per language, e.g. `'2027 — present'` / `'2027年 — 現在'`.
 
 ### Add a skill
 

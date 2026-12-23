@@ -41,18 +41,29 @@ export default function Contact() {
   const [form, setForm] = useState({ fullname: '', email: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | loading | success | error
   const [copied, setCopied] = useState(false)
+  // Honeypot: a checkbox people never see. Bots that tick every box give themselves away.
+  const [botcheck, setBotcheck] = useState(false)
   const tokyoTime = useTokyoTime()
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
   const copyEmail = async () => {
-    await navigator.clipboard.writeText(EMAIL)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // clipboard blocked (e.g. insecure context); the address is visible next to the button
+    }
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (botcheck) {
+      // Pretend it worked so the bot moves on, but send nothing
+      setStatus('success')
+      return
+    }
     setStatus('loading')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -154,6 +165,16 @@ export default function Contact() {
                 <input type="email" name="email" placeholder={t.contact.emailPh} value={form.email} onChange={handleChange} required className={inputCls} />
               </div>
               <textarea name="message" placeholder={t.contact.messagePh} value={form.message} onChange={handleChange} required rows={6} className={`${inputCls} resize-none`} />
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
 
               {status === 'error' && (
                 <p className="font-mono text-sm text-red-400">{t.contact.error}</p>
