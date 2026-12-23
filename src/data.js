@@ -1,3 +1,7 @@
+// Structure only: ids, images, tech tags, links and dates.
+// All visible text (descriptions, roles, bullet points) lives in i18n.jsx,
+// once per language, so there is a single place to edit each sentence.
+
 export const EMAIL = 'harikrish18342@gmail.com'
 export const GITHUB = 'https://github.com/AMAZINGHARIKRISHNAN'
 export const LINKEDIN = 'https://www.linkedin.com/in/hari-krishnan-p-1854a51b2/'
@@ -8,7 +12,6 @@ export const projects = [
     category: 'web',
     work: true,
     image: '/assets/images/projects/regs-qa.webp',
-    desc: 'RAG-powered internal AI chatbot answering questions about company regulations, used across Thirdwave (Dec 2025).',
     tech: ['rag', 'llm', 'langchain'],
     github: '#',
     live: '#',
@@ -19,7 +22,6 @@ export const projects = [
     category: 'web',
     work: true,
     image: '/assets/images/projects/t-atlas.webp',
-    desc: 'File management system for internal operations — proof of concept in active development (2026).',
     tech: ['web', 'poc'],
     github: '#',
     live: '#',
@@ -30,7 +32,6 @@ export const projects = [
     category: 'mobile',
     work: true,
     image: '/assets/images/projects/eyenavi.webp',
-    desc: 'Eyes-free walking assistant for blind/low-vision pedestrians — on-device YOLOv11 segmentation detects obstacles, crosswalks, traffic signals and tactile paving, guiding users via TTS, spatial audio and haptics. Kotlin/Compose port of the iOS "EyeNavi" app, built on secondment at Computer Science Laboratory, Kitakyushu.',
     tech: ['kotlin', 'jetpack-compose', 'yolov11', 'camerax', 'litert'],
     github: 'https://github.com/AMAZINGHARIKRISHNAN/EyenaviAndroid',
     live: '#',
@@ -40,7 +41,6 @@ export const projects = [
     title: 'Digi-X-Care',
     category: 'mobile',
     image: '/assets/images/projects/digixcare.webp',
-    desc: 'AI telemedicine app: CLIP image analysis + BioGPT symptom understanding, LLaMA consistency checks, and BioClinicalBERT severity triage — ~87% diagnosis accuracy.',
     tech: ['flutter', 'flask', 'clip', 'biogpt', 'llama'],
     github: '#',
     live: '#',
@@ -51,7 +51,6 @@ export const projects = [
     category: 'web',
     fit: 'contain',
     image: '/assets/images/projects/nutrimate.webp',
-    desc: 'Nutrition and fitness app: deep-learning food classifier (healthy/unhealthy), Groq-powered meal plans and chatbot, plus workout tutorials.',
     tech: ['python', 'streamlit', 'groq', 'deep-learning'],
     github: '#',
     live: '#',
@@ -62,7 +61,6 @@ export const projects = [
     category: 'web',
     fit: 'contain',
     image: '/assets/images/projects/myvaravuselavu.webp',
-    desc: 'Personal-finance PWA tracking JPY/INR income, expenses, and Japan-India remittances without ever summing the two currencies, plus commuter reimbursements, expense splitting, payslip parsing, and a natural-language quick-add. Opt-in Gemini features (conversational entry, receipt/payslip scanning, spoken insights) are scoped so the AI only classifies or rephrases — every figure is computed locally and checked against 1,500+ tests.',
     tech: ['react', 'firebase', 'gemini', 'vite', 'tailwindcss'],
     github: 'https://github.com/AMAZINGHARIKRISHNAN/myvaravuselavu',
     live: '#',
@@ -72,7 +70,6 @@ export const projects = [
     title: "The Nest's AdminXpert",
     category: 'web',
     image: '/assets/images/projects/adminxpert.webp',
-    desc: 'Administrative management platform with custom workflows powering day-to-day school operations.',
     tech: ['react', 'firebase', 'css3'],
     github: '#',
     live: '#',
@@ -82,7 +79,6 @@ export const projects = [
     title: 'MSEC ExamCell',
     category: 'web',
     image: '/assets/images/projects/examcell.webp',
-    desc: 'Examination cell management system used by Meenakshi Sundararajan Engineering College.',
     tech: ['html5', 'css3', 'javascript', 'firebase'],
     github: '#',
     live: '#',
@@ -92,7 +88,6 @@ export const projects = [
     title: 'EmpoweringVoters',
     category: 'web',
     image: '/assets/images/projects/empoweringvoters.webp',
-    desc: 'Voter education and awareness platform with interactive learning features.',
     tech: ['react', 'node.js', 'mysql'],
     github: '#',
     live: '#',
@@ -103,7 +98,6 @@ export const projects = [
     category: 'mobile',
     image: '/assets/images/projects/nestsecurity.webp',
     fit: 'contain',
-    desc: 'Cross-platform security and monitoring app for The Nest School campus.',
     tech: ['flutter', 'firebase'],
     github: '#',
     live: '#',
@@ -114,7 +108,6 @@ export const projects = [
     category: 'web',
     image: '/assets/images/projects/serviceregister.webp',
     fit: 'contain',
-    desc: 'Digital service registration and tracking system for operational management.',
     tech: ['html5', 'css3', 'javascript'],
     github: '#',
     live: '#',
@@ -125,54 +118,24 @@ export const projects = [
     category: 'web',
     image: '/assets/images/projects/medscan.webp',
     fit: 'contain',
-    desc: 'Medical document scanning and intelligent management application.',
     tech: ['python', 'react', 'firebase'],
     github: '#',
     live: '#',
   },
 ]
 
+// role, place and points for each company are in i18n.jsx → experience.items
 export const experience = [
-  {
-    company: 'Thirdwave Corporation',
-    role: 'AI Application Engineer · Digital Innovation Div. 3',
-    place: 'Tokyo, Japan 🇯🇵',
-    period: '2025 — present',
-    current: true,
-    points: [
-      'Built the internal regulations Q&A system — a RAG-powered AI chatbot for company-wide use (Dec 2025).',
-      'Developing "T-ATLAS", a file management system PoC for internal operations (Jun 2026 — present).',
-      'Seconded to Computer Science Laboratory (Kitakyushu) to build the Android version of the "Eye Navi" navigation app (Jul–Sep 2026).',
-    ],
-  },
-  {
-    company: 'The Nest School',
-    role: 'Software Development Intern',
-    place: 'Chennai, India',
-    period: 'jun 2023',
-    points: [
-      'Solved operational problems through custom web application development.',
-      'Designed and shipped websites facilitating school operations and communication.',
-      'Gathered requirements directly from educators and administrative staff.',
-    ],
-  },
-  {
-    company: 'Eagle-Tech IT Solutions',
-    role: 'Computer Networking Intern',
-    place: 'Chennai, India',
-    period: 'feb 2023',
-    points: [
-      'Assisted in setup and configuration of network hardware and software.',
-      'Monitored network performance using Wireshark and Nagios.',
-      'Documented configurations and created network diagrams.',
-    ],
-  },
+  { company: 'Thirdwave Corporation', period: '2025 — present', current: true },
+  { company: 'The Nest School', period: 'jun 2023' },
+  { company: 'Eagle-Tech IT Solutions', period: 'feb 2023' },
 ]
 
+// the detail line for each school is in i18n.jsx → experience.edu
 export const education = [
-  { school: 'Meenakshi Sundararajan Engineering College', period: '2021 — 2025', detail: 'B.Tech Information Technology · CGPA 7.85' },
-  { school: 'Lalchand Milapchand Dadha Sr. Sec. School', period: '2019 — 2021', detail: 'AISSCE · Computer Science · 74.6%' },
-  { school: 'Jawahar Vidyalaya', period: '2018 — 2019', detail: 'AISSE · 66%' },
+  { school: 'Meenakshi Sundararajan Engineering College', period: '2021 — 2025' },
+  { school: 'Lalchand Milapchand Dadha Sr. Sec. School', period: '2019 — 2021' },
+  { school: 'Jawahar Vidyalaya', period: '2018 — 2019' },
 ]
 
 export const achievements = [

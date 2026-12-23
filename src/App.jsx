@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { LangProvider } from './i18n'
 import Nav from './components/Nav'
 import CommandPalette from './components/CommandPalette'
@@ -16,23 +17,26 @@ export default function App() {
 
   return (
     <LangProvider>
-      <div id="top">
-        <Nav onOpenPalette={() => setPaletteOpen(true)} />
-        <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
+      {/* "user": skip slide/scale animations when the OS asks for reduced motion */}
+      <MotionConfig reducedMotion="user">
+        <div id="top">
+          <Nav onOpenPalette={() => setPaletteOpen(true)} />
+          <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
 
-        <Hero />
+          <Hero />
 
-        <main className="max-w-6xl mx-auto px-5 md:px-8">
-          <About />
-          <Projects />
-          <Experience />
-          <Skills />
-          <Credentials />
-          <Contact />
-        </main>
+          <main className="max-w-6xl mx-auto px-5 md:px-8">
+            <About />
+            <Projects />
+            <Experience />
+            <Skills />
+            <Credentials />
+            <Contact />
+          </main>
 
-        <Footer />
-      </div>
+          <Footer />
+        </div>
+      </MotionConfig>
     </LangProvider>
   )
 }

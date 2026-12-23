@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useT } from '../i18n'
 
@@ -14,6 +14,9 @@ export default function Carousel({ items, altPrefix = 'Slide' }) {
   const [current, setCurrent] = useState(0)
   const [direction, setDirection] = useState(1)
   const [paused, setPaused] = useState(false)
+  // No autoplay for visitors whose OS asks for reduced motion; arrows and dots still work
+  const reduceMotion = useReducedMotion()
+  const autoplay = !paused && !reduceMotion
 
   const go = (dir) => {
     setDirection(dir)
@@ -27,10 +30,10 @@ export default function Carousel({ items, altPrefix = 'Slide' }) {
 
   // Auto-play every 4 seconds, pause on hover
   useEffect(() => {
-    if (paused) return
+    if (!autoplay) return
     const id = setInterval(() => go(1), 4000)
     return () => clearInterval(id)
-  }, [paused, current])
+  }, [autoplay, current])
 
   // Keyboard navigation — ignore keys typed into form fields
   useEffect(() => {
@@ -60,7 +63,7 @@ export default function Carousel({ items, altPrefix = 'Slide' }) {
         <span className="font-mono text-xs text-zinc-500">
           {altPrefix.toLowerCase()}-{current + 1}.png — {t.carousel.preview}
         </span>
-        {!paused && (
+        {autoplay && (
           <span className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">
             <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
             {t.carousel.auto}

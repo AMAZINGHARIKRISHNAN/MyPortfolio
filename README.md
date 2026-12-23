@@ -40,13 +40,87 @@ npm run build
 firebase deploy --only hosting
 ```
 
+## Updating content
+
+Two files hold everything:
+
+- `src/data.js` — **structure**: ids, images, tech tags, links, dates.
+- `src/i18n.jsx` — **text**: every sentence, once under `en` and once under `ja`.
+  A missing `ja` entry falls back to English, so you can write the Japanese later.
+
+The hero line "N projects · N credentials" and the footer year update by themselves.
+
+### Convert an image to webp first
+
+All site images are `.webp`, max 1600px wide. From the repo root:
+
+```bash
+node -e "require('sharp')('IN.png').resize({width:1600,withoutEnlargement:true}).webp({quality:82}).toFile('OUT.webp')"
+```
+
+### Add a certification or achievement
+
+1. Convert the image to `public/assets/images/certifications/certification-9.webp`
+   (use the next free number; for achievements, `achievements/achievement-9.webp`).
+2. In `src/data.js`, add its path to `certifications` (or `achievements`).
+   The array order is the display order, so put the newest first.
+
+### Add a project
+
+1. Convert a screenshot (16:9 works best) to `public/assets/images/projects/<id>.webp`.
+2. In `src/data.js`, add an entry to `projects` (the array order is the display order):
+
+   ```js
+   {
+     id: 'my-app',               // short, lowercase; shown as my-app.app / .apk
+     title: 'My App',
+     category: 'web',            // 'web' or 'mobile'
+     work: true,                 // only for work projects: shows the "work" badge
+     fit: 'contain',             // only for tall or odd-shaped screenshots
+     image: '/assets/images/projects/my-app.webp',
+     tech: ['react', 'firebase'],
+     github: '#',                // '#' hides the link
+     live: '#',
+   },
+   ```
+3. In `src/i18n.jsx`, add the description under `en.projects.desc['my-app']`
+   and `ja.projects.desc['my-app']`. If the Japanese title differs, also add it to `ja.projects.titles`.
+
+### Add a job or a new point at work
+
+1. In `src/data.js`, add `{ company, period, current }` to `experience` (newest first).
+   Move `current: true` off the old job.
+2. In `src/i18n.jsx`, add `role`, `place` and `points` under `en.experience.items['<company>']`
+   and `ja.experience.items['<company>']` (`ja` can also set `company` for the Japanese name).
+
+### Add a skill
+
+Add `{ name, icon, color }` to a group in `src/components/Skills.jsx`.
+Brand icons come from `react-icons/si` (search https://react-icons.github.io/react-icons/icons/si/);
+anything without a brand icon can use a `lucide-react` icon.
+
+### Update the CV
+
+Replace `public/assets/P.HARIKRISHNAN Resume.pdf` (English) or
+`public/assets/Harikrishnan_Rirekisho.pdf` (Japanese) with a file of the same name.
+
+### Check, then publish
+
+```bash
+npm run dev                       # look at it in both languages (日本語 / EN toggle)
+npm run build
+firebase deploy --only hosting
+git add -A && git commit -m "Add ..." && git push
+```
+
 ## Project Structure
 
 ```
 src/
 ├── App.jsx                    # Assembles nav, palette, sections, footer
 ├── main.jsx                   # Entry point
-├── data.js                    # All content: projects, experience, skills, links
+├── data.js                    # Structure: project ids, images, tech tags, links, dates
+├── i18n.jsx                   # All visible text, English + Japanese
 ├── index.css                  # Palette, grain, scanlines, cursor, scrollbars
 ├── hooks/
 │   └── useTypewriter.js       # Looping typewriter for hero roles

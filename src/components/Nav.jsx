@@ -1,7 +1,7 @@
 import { Command, Languages } from 'lucide-react'
 import { useLang, useT } from '../i18n'
 
-const ids = ['about', 'projects', 'experience', 'credentials', 'contact']
+const ids = ['about', 'projects', 'experience', 'skills', 'credentials', 'contact']
 
 export default function Nav({ onOpenPalette }) {
   const { lang, setLang } = useLang()
@@ -14,7 +14,7 @@ export default function Nav({ onOpenPalette }) {
           <span className="text-lime-400">~</span>/hari
         </a>
 
-        <nav className="hidden md:flex items-center gap-6 font-mono text-[13px] text-zinc-400">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6 font-mono text-[13px] text-zinc-400">
           {ids.map((id) => (
             <a key={id} href={`#${id}`} className="hover:text-lime-400 transition-colors">
               {t.nav[id]}

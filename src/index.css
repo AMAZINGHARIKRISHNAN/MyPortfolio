@@ -103,3 +103,14 @@ html[lang='ja'] .font-mono {
 html[lang='ja'] .font-sans {
   font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
 }
+
+/* Respect the OS "reduce motion" setting: no smooth scrolling, no blinking or pulsing */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor-block,
+  .animate-pulse {
+    animation: none;
+  }
+}

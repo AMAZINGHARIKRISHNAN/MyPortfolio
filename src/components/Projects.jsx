@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Github, ExternalLink } from 'lucide-react'
 import Section from './Section'
 import { projects } from '../data'
-import { useT } from '../i18n'
+import { useT, EN } from '../i18n'
 
 const filters = ['all', 'web', 'mobile']
 
@@ -32,7 +32,7 @@ export default function Projects() {
 
       <motion.div layout className="grid sm:grid-cols-2 gap-5">
         <AnimatePresence>
-          {filtered.map((p, i) => (
+          {filtered.map((p) => (
             <motion.div
               key={p.id}
               layout
@@ -46,7 +46,8 @@ export default function Projects() {
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800 bg-zinc-900/60">
                 <span className="font-mono text-xs text-zinc-400 flex items-center gap-2 min-w-0">
                   <span className="truncate">
-                    <span className="text-zinc-600">{String(i + 1).padStart(2, '0')}</span>{' '}
+                    {/* number by position in the full list, so a card keeps its number under any filter */}
+                    <span className="text-zinc-600">{String(projects.indexOf(p) + 1).padStart(2, '0')}</span>{' '}
                     {p.id}
                     <span className="text-zinc-600">.{p.category === 'mobile' ? 'apk' : 'app'}</span>
                   </span>
@@ -86,11 +87,11 @@ export default function Projects() {
 
               <div className="p-5">
                 <h3 className="font-mono font-bold text-zinc-100 text-base">{t.projects.titles[p.id] ?? p.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed mt-2">{t.projects.desc[p.id] ?? p.desc}</p>
+                <p className="text-zinc-400 text-sm leading-relaxed mt-2">{t.projects.desc[p.id] ?? EN.projects.desc[p.id]}</p>
                 <div className="flex flex-wrap gap-1.5 mt-4">
-                  {p.tech.map((t) => (
-                    <span key={t} className="font-mono text-[11px] px-2 py-1 rounded bg-lime-400/10 text-lime-400/90 border border-lime-400/15">
-                      {t}
+                  {p.tech.map((tag) => (
+                    <span key={tag} className="font-mono text-[11px] px-2 py-1 rounded bg-lime-400/10 text-lime-400/90 border border-lime-400/15">
+                      {tag}
                     </span>
                   ))}
                 </div>

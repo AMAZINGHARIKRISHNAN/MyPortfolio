@@ -3,9 +3,10 @@ import {
   SiTailwindcss, SiNodedotjs, SiFirebase, SiMysql,
   SiFlutter, SiGit, SiGithub, SiFigma, SiCanva,
   SiLangchain, SiOpenai, SiC, SiFastapi,
+  SiGooglegemini, SiYolo, SiKotlin, SiFlask, SiJetpackcompose,
 } from 'react-icons/si'
 import { FaJava } from 'react-icons/fa'
-import { BrainCircuit, Database, Wand2 } from 'lucide-react'
+import { BrainCircuit, Database, Wand2, Zap } from 'lucide-react'
 import Section from './Section'
 import { useT } from '../i18n'
 
@@ -15,6 +16,9 @@ const groups = [
     skills: [
       { name: 'langchain', icon: SiLangchain, color: '#5bd6a9' },
       { name: 'openai', icon: SiOpenai, color: '#fff' },
+      { name: 'gemini', icon: SiGooglegemini, color: '#8E75B2' },
+      { name: 'groq', icon: Zap, color: '#F55036' },
+      { name: 'yolo', icon: SiYolo, color: '#00FFFF' },
       { name: 'rag', icon: BrainCircuit, color: '#a3e635' },
       { name: 'vector-dbs', icon: Database, color: '#a3e635' },
       { name: 'prompt-eng', icon: Wand2, color: '#a3e635' },
@@ -26,6 +30,7 @@ const groups = [
       { name: 'javascript', icon: SiJavascript, color: '#F7DF1E' },
       { name: 'python', icon: SiPython, color: '#3776AB' },
       { name: 'java', icon: FaJava, color: '#ED8B00' },
+      { name: 'kotlin', icon: SiKotlin, color: '#7F52FF' },
       { name: 'c', icon: SiC, color: '#A8B9CC' },
       { name: 'sql', icon: SiMysql, color: '#4479A1' },
     ],
@@ -44,6 +49,7 @@ const groups = [
     skills: [
       { name: 'node.js', icon: SiNodedotjs, color: '#339933' },
       { name: 'fastapi', icon: SiFastapi, color: '#059487' },
+      { name: 'flask', icon: SiFlask, color: '#fff' },
       { name: 'firebase', icon: SiFirebase, color: '#FFCA28' },
       { name: 'mysql', icon: SiMysql, color: '#4479A1' },
     ],
@@ -52,6 +58,7 @@ const groups = [
     label: 'mobile & tools',
     skills: [
       { name: 'flutter', icon: SiFlutter, color: '#54C5F8' },
+      { name: 'jetpack-compose', icon: SiJetpackcompose, color: '#4285F4' },
       { name: 'git', icon: SiGit, color: '#F05032' },
       { name: 'github', icon: SiGithub, color: '#fff' },
       { name: 'figma', icon: SiFigma, color: '#F24E1E' },

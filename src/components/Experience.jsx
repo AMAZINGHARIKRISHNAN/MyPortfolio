@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import Section from './Section'
 import { experience, education } from '../data'
-import { useT } from '../i18n'
+import { useT, EN } from '../i18n'
 
 export default function Experience() {
   const t = useT()
@@ -10,7 +10,7 @@ export default function Experience() {
     <Section id="experience" cmd={t.experience.cmd} title={t.experience.title}>
       <div className="space-y-4">
         {experience.map((job, i) => {
-          const tr = t.experience.items[job.company] ?? job
+          const tr = t.experience.items[job.company] ?? EN.experience.items[job.company]
           return (
             <motion.div
               key={job.company}
@@ -64,7 +64,7 @@ export default function Experience() {
           <div key={e.school} className="rounded-xl border border-zinc-800 bg-zinc-900/30 p-5">
             <span className="font-mono text-xs text-zinc-500">[{e.period}]</span>
             <h4 className="font-mono font-bold text-zinc-100 text-sm mt-2 leading-snug">{e.school}</h4>
-            <p className="text-xs text-zinc-400 mt-1.5">{t.experience.edu[e.school] ?? e.detail}</p>
+            <p className="text-xs text-zinc-400 mt-1.5">{t.experience.edu[e.school] ?? EN.experience.edu[e.school]}</p>
           </div>
         ))}
       </div>

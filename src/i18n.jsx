@@ -1,12 +1,24 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { projects, achievements, certifications } from './data'
+
+// Counted from data.js so the hero terminal never goes stale when work is added.
+const PROJECT_COUNT = projects.length
+const CREDENTIAL_COUNT = achievements.length + certifications.length
+const YEAR = new Date().getFullYear()
 
 const T = {
   en: {
     resume: '/assets/P.HARIKRISHNAN Resume.pdf',
+    meta: {
+      title: 'Harikrishnan P — Portfolio',
+      description:
+        'Harikrishnan P — AI Application Engineer at Thirdwave Corporation, Japan. Building RAG pipelines and intelligent applications.',
+    },
     nav: {
       about: 'about',
       projects: 'projects',
       experience: 'experience',
+      skills: 'skills',
       credentials: 'credentials',
       contact: 'contact',
       menu: 'menu',
@@ -28,7 +40,7 @@ const T = {
         { type: 'cmd', text: 'cat ./current-focus', pause: 500 },
         { type: 'out', text: '▸ RAG pipelines · LLM workflows · production AI systems' },
         { type: 'cmd', text: 'uptime --career', pause: 500 },
-        { type: 'out', text: 'AI dev @ Tokyo since 2025 · 11 projects · 16 credentials' },
+        { type: 'out', text: `AI dev @ Tokyo since 2025 · ${PROJECT_COUNT} projects · ${CREDENTIAL_COUNT} credentials` },
       ],
     },
     about: {
@@ -155,7 +167,7 @@ const T = {
       sendAnother: 'send another',
     },
     footer: {
-      name: '© 2026 Harikrishnan P',
+      name: `© ${YEAR} Harikrishnan P`,
     },
     palette: {
       placeholder: 'type a command…',
@@ -180,10 +192,16 @@ const T = {
 
   ja: {
     resume: '/assets/Harikrishnan_Rirekisho.pdf',
+    meta: {
+      title: 'ハリクリシュナン・P — ポートフォリオ',
+      description:
+        'ハリクリシュナン・P — 株式会社サードウェーブグループ（東京）のAIアプリケーションエンジニア。RAGパイプラインとインテリジェントなアプリケーションを開発しています。',
+    },
     nav: {
       about: '自己紹介',
       projects: 'プロジェクト',
       experience: '経歴',
+      skills: 'スキル',
       credentials: '資格・実績',
       contact: 'お問い合わせ',
       menu: 'メニュー',
@@ -205,7 +223,7 @@ const T = {
         { type: 'cmd', text: 'cat ./いまの注力分野', pause: 500 },
         { type: 'out', text: '▸ RAGパイプライン · LLMワークフロー · 本番AIシステム' },
         { type: 'cmd', text: 'cat ./経歴まとめ', pause: 500 },
-        { type: 'out', text: '2025年〜 東京でAI開発 · プロジェクト11件 · 資格・実績16件' },
+        { type: 'out', text: `2025年〜 東京でAI開発 · プロジェクト${PROJECT_COUNT}件 · 資格・実績${CREDENTIAL_COUNT}件` },
       ],
     },
     about: {
@@ -339,7 +357,7 @@ const T = {
       sendAnother: 'もう一度送信する',
     },
     footer: {
-      name: '© 2026 ハリクリシュナン・P',
+      name: `© ${YEAR} ハリクリシュナン・P`,
     },
     palette: {
       placeholder: 'コマンドを入力…',
@@ -375,6 +393,8 @@ export function LangProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('lang', lang)
     document.documentElement.lang = lang
+    document.title = T[lang].meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', T[lang].meta.description)
   }, [lang])
 
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>
@@ -388,3 +408,6 @@ export function useT() {
   const { lang } = useContext(LangContext)
   return T[lang]
 }
+
+// English text, used as the fallback when a Japanese entry has not been written yet
+export const EN = T.en
